@@ -486,22 +486,49 @@
         const y = oy + r * cell;
 
         if (walls[r][c]) {
-          // Brick stone wall
-          ctx.fillStyle = '#334155';
+          // High-contrast 3D Terracotta Brick Wall (pops clearly against dark floor!)
+          const mortar = '#431407';
+          const brickTop = '#c2410c';
+          const brickLit = '#ea580c';
+          const brickHi = '#fdba74';
+          const brickShade = '#7c2d12';
+
+          // Mortar base
+          ctx.fillStyle = mortar;
           ctx.fillRect(x, y, cell, cell);
-          ctx.fillStyle = '#475569';
-          ctx.fillRect(x + 2, y + 2, cell - 4, cell * 0.44);
-          ctx.fillStyle = '#1e293b';
-          ctx.fillRect(x + 2, y + cell * 0.52, cell - 4, cell * 0.42);
-          ctx.strokeStyle = '#0f172a';
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(x + 0.5, y + 0.5, cell - 1, cell - 1);
+
+          const gap = Math.max(1.5, cell * 0.055);
+          const halfH = (cell - gap * 3) / 2;
+
+          // Row 1: two bricks
+          const w1 = (cell - gap * 3) / 2;
+          ctx.fillStyle = brickLit;
+          ctx.fillRect(x + gap, y + gap, w1, halfH);
+          ctx.fillRect(x + gap * 2 + w1, y + gap, w1, halfH);
+          // Top bevel highlight
+          ctx.fillStyle = brickHi;
+          ctx.fillRect(x + gap, y + gap, w1, Math.max(2, halfH * 0.2));
+          ctx.fillRect(x + gap * 2 + w1, y + gap, w1, Math.max(2, halfH * 0.2));
+
+          // Row 2: staggered center brick + side halves
+          const y2 = y + gap * 2 + halfH;
+          const sideW = (cell - gap * 4) * 0.26;
+          const midW = cell - gap * 4 - sideW * 2;
+          ctx.fillStyle = brickTop;
+          ctx.fillRect(x + gap, y2, sideW, halfH);
+          ctx.fillRect(x + gap * 2 + sideW, y2, midW, halfH);
+          ctx.fillRect(x + gap * 3 + sideW + midW, y2, sideW, halfH);
+          // Bottom bevel shadow
+          ctx.fillStyle = brickShade;
+          ctx.fillRect(x + gap, y2 + halfH * 0.78, sideW, halfH * 0.22);
+          ctx.fillRect(x + gap * 2 + sideW, y2 + halfH * 0.78, midW, halfH * 0.22);
+          ctx.fillRect(x + gap * 3 + sideW + midW, y2 + halfH * 0.78, sideW, halfH * 0.22);
           continue;
         }
 
         if (inside[r][c]) {
-          // Warm wooden warehouse floor tile
-          ctx.fillStyle = (r + c) % 2 === 0 ? '#1e293b' : '#233044';
+          // Clean dark slate floor for high contrast against brick walls & bright crates
+          ctx.fillStyle = (r + c) % 2 === 0 ? '#141d2e' : '#192438';
           ctx.fillRect(x, y, cell, cell);
         }
 
