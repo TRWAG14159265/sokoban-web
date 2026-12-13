@@ -1,0 +1,18 @@
+{
+  "name": "經典推箱子 Sokoban",
+  "short_name": "推箱子",
+  "description": "經典倉庫番空間推理益智遊戲 — 20 道精選關卡、支援滑動與方向鍵雙控、無限悔棋",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141824",
+  "theme_color": "#141824",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

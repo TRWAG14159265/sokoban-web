@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="推箱子" />
+  <meta name="theme-color" content="#141824" />
+  <title>經典推箱子 Sokoban</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css?v=1" />
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-ico">📦</span>
+        <div>
+          <h1>經典推箱子</h1>
+          <div class="sub">SOKOBAN WAREHOUSE</div>
+        </div>
+      </div>
+      <div class="top-btns">
+        <button id="btnPrev" class="icon-btn" type="button" title="上一關" aria-label="上一關">‹</button>
+        <button id="btnNext" class="icon-btn" type="button" title="下一關" aria-label="下一關">›</button>
+        <button id="btnMusic" class="icon-btn" type="button" title="背景音樂" aria-label="背景音樂">🎵</button>
+        <button id="btnSfx" class="icon-btn" type="button" title="音效" aria-label="音效">🔊</button>
+      </div>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat-pill">
+        <span>關卡</span>
+        <strong id="lvlVal" class="gold">1 / 20</strong>
+      </div>
+      <div class="stat-pill">
+        <span>就位箱數</span>
+        <strong id="goalVal" class="mint">0 / 2</strong>
+      </div>
+      <div class="stat-pill">
+        <span>步數</span>
+        <strong id="stepsVal">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span>最高關卡</span>
+        <strong id="bestVal" class="cyan">LV.0</strong>
+      </div>
+    </section>
+
+    <main class="stage-wrap">
+      <div class="stage-box">
+        <canvas id="boardCanvas" aria-label="推箱子倉庫棋盤"></canvas>
+      </div>
+    </main>
+
+    <!-- Tactile D-Pad + Action Controls (also supports swipe & keyboard) -->
+    <footer class="bottom-pad">
+      <div class="dpad" aria-label="方向鍵">
+        <button class="dp up" type="button" data-dir="up" aria-label="上">▲</button>
+        <button class="dp left" type="button" data-dir="left" aria-label="左">◀</button>
+        <button class="dp down" type="button" data-dir="down" aria-label="下">▼</button>
+        <button class="dp right" type="button" data-dir="right" aria-label="右">▶</button>
+      </div>
+      <div class="side-actions">
+        <button id="btnUndo" class="act-btn" type="button" disabled>↩️ 悔棋</button>
+        <button id="btnReset" class="act-btn primary" type="button">🔄 重來本關</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Win Modal -->
+  <div id="winModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="win-ico">🎉📦✨</div>
+      <h2 id="winTitle" class="win-title">全部歸位！</h2>
+      <p id="winDesc" class="win-desc"></p>
+      <div class="win-actions">
+        <button id="btnNextStage" class="modal-btn primary" type="button">挑戰下一關 ›</button>
+        <button id="btnReplay" class="modal-btn ghost" type="button">重玩本關</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./audio.js?v=1"></script>
+  <script src="./game.js?v=1"></script>
+</body>
+</html>
