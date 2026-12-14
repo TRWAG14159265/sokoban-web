@@ -459,6 +459,7 @@
 
   // ---- Rendering ----
   function render() {
+    if (rows === 0 || cols === 0) return;
     ctx.clearRect(0, 0, canvasSize, canvasSize);
     const pad = 12;
     const cell = Math.floor(Math.min((canvasSize - pad * 2) / cols, (canvasSize - pad * 2) / rows));
@@ -623,7 +624,7 @@
   }
 
   // Boot
-  resize();
   syncAudioUi();
   loadLevel(curIdx);
+  resize();
 })();
